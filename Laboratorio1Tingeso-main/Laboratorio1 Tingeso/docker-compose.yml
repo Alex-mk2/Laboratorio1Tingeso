@@ -20,7 +20,7 @@ services:
     volumes:
       - ./data/db:/var/lib/mysql
     environment:
-      MYSQL_ROOT_PASSWORD: alex31245
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
       MYSQL_DATABASE: tingeso
     ports:
       - "3305:3306"
@@ -34,7 +34,7 @@ services:
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/tingeso?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
       - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=alex31245
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD}
     deploy:
       restart_policy:
         condition: on-failure
@@ -49,7 +49,7 @@ services:
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/tingeso?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
       - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=alex31245
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD}
     deploy:
       restart_policy:
         condition: on-failure
